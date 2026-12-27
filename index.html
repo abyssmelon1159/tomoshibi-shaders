@@ -43,6 +43,7 @@ section:nth-of-type(odd)::before{background:radial-gradient(70% 50% at 82% 50%,v
 section>*{position:relative;z-index:1;max-width:960px;margin-inline:auto}
 .lead{max-width:44em;margin-top:16px;color:var(--soft)}
 section>.btn{margin-top:24px}
+section[id]{scroll-margin-top:100px}
 .pic{margin-top:40px}
 .need{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin-top:48px}
 .need dt{color:var(--soft)}
@@ -78,13 +79,11 @@ footer .ask a{color:#ff9d4d}
 .move h1 i{display:inline-block;font-style:normal;animation:name 1.8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*75ms + .2s)}
 .move .wait{visibility:hidden}
 .move .go{animation:up 1.2s 1s ease-out backwards}
-.ln{display:block;position:relative;width:max-content;margin-inline:auto;white-space:nowrap}
+.ln{display:block;width:max-content;margin-inline:auto;white-space:nowrap}
 .ln span{display:block;-webkit-mask:linear-gradient(90deg,#000 47%,#0000 53%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 47%,#0000 53%) 100% 0/220% 100% no-repeat;animation:write var(--t) var(--d) linear forwards}
-.ln::after{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff1dc;box-shadow:0 0 10px 3px var(--flame),0 0 28px 8px #ff9d4d80;opacity:0;animation:pen var(--t) var(--d) linear}
 @keyframes name{from{opacity:0;filter:blur(14px);transform:translateY(.12em)}}
 @keyframes up{from{opacity:0}}
 @keyframes write{to{-webkit-mask-position:0 0;mask-position:0 0}}
-@keyframes pen{0%{left:0;opacity:0}6%,92%{opacity:1}50%{transform:translateY(4px)}100%{left:100%;opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -169,7 +168,7 @@ const done=()=>{p.textContent=copy;removeEventListener('resize',done)};addEventL
 </ul>
 </section>
 
-<section id="scenes"><h2>ゲームの中の景色</h2>
+<section id="scenes"><h2 lang="en">Screenshots</h2>
 <div class="shots" id="shots" tabindex="0" role="region" aria-label="スクリーンショット。横にスライドできます">
 <figure><img draggable="false" src="img/nether-portal.jpg" alt="夕暮れのネザーゲート" width="1600" height="900"><figcaption>夕暮れのネザーゲート</figcaption></figure>
 <figure><img draggable="false" src="img/city.jpg" alt="青緑の光が空気に広がる古代都市。奥にろうそくのオレンジの光が並ぶ" width="1600" height="900"><figcaption>古代都市</figcaption></figure>
@@ -179,6 +178,12 @@ const done=()=>{p.textContent=copy;removeEventListener('resize',done)};addEventL
 <figure><img draggable="false" src="img/warped.jpg" alt="歪んだ森" width="1600" height="900"><figcaption>歪んだ森</figcaption></figure>
 <figure><img draggable="false" src="img/sunset-sea.jpg" alt="夕方の海" width="1600" height="900"><figcaption>夕方の海</figcaption></figure>
 <figure><img draggable="false" src="img/sea.jpg" alt="昼の海と雲" width="1600" height="900"><figcaption>昼の海と雲</figcaption></figure>
+<figure><img draggable="false" src="img/nether-wastes.jpg" alt="溶岩が天井から流れ落ちる、赤く暗いネザーの荒地" width="1600" height="900"><figcaption>ネザーの荒地</figcaption></figure>
+<figure><img draggable="false" src="img/crimson.jpg" alt="溶岩とグロウストーンに照らされた真紅の森" width="1600" height="900"><figcaption>真紅の森</figcaption></figure>
+<figure><img draggable="false" src="img/soul-valley.jpg" alt="青い炎がともる、暗いソウルサンドの谷" width="1600" height="900"><figcaption>ソウルサンドの谷</figcaption></figure>
+<figure><img draggable="false" src="img/basalt.jpg" alt="溶岩の海が広がる玄武岩デルタ" width="1600" height="900"><figcaption>玄武岩デルタ</figcaption></figure>
+<figure><img draggable="false" src="img/mangrove.jpg" alt="木々が水面に映るマングローブの沼" width="1600" height="900"><figcaption>マングローブの沼</figcaption></figure>
+<figure><img draggable="false" src="img/golden-sea.jpg" alt="金色の夕焼けが映る海" width="1600" height="900"><figcaption>夕焼けの海</figcaption></figure>
 </div></section>
 
 <section id="quality"><h2>パソコンに合わせて選べる4つの画質</h2>
@@ -210,6 +215,13 @@ const done=()=>{p.textContent=copy;removeEventListener('resize',done)};addEventL
 <p>月の画像：NASA's Scientific Visualization StudioのCGI Moon Kitから作成。NASAがこのパックを推薦しているわけではありません。雲はSixthSurgeさんのPhoton Shadersを、画面の外の映り込みはComplementaryの考え方を参考にしました。どちらもコードは写していません。</p>
 <p>Minecraftの公式の製品ではなく、MojangやMicrosoftとは関係ありません。制作：abyss</p>
 </div></footer>
+<script>{
+// 下の文字も、画面の上へ近づくほど薄く、戻ると濃く
+const t=[...document.querySelectorAll('section h2,.lead,section>.btn,.ver,.how li,.need div,figcaption,.big p,.pts li,.sets h3,.sets small,.sets p,footer p')];
+let tick=0;const fade=()=>{tick=0;const H=innerHeight,k=t.map(e=>{const b=e.getBoundingClientRect();return Math.min(1,Math.max(0,((b.top+b.bottom)/2-H*.03)/(H*.21)))});t.forEach((e,i)=>{e.style.opacity=k[i]})};
+const ask=()=>{tick||=requestAnimationFrame(fade)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);fade();
+}</script>
 <script>{
 // 景色：スマホは指で横へ（ブラウザの動きのまま）。パソコンは左ボタンで引っぱるか、写真の右側・左側を押す
 const g=document.getElementById('shots'),pics=[...g.children];
