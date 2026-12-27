@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>Tomoshibi Shaders</title>
-<meta name="description" content="マイクラのブロックらしさはそのままに、光を変えるシェーダー。色つきの灯り、毎日違う空、水、夜空。IrisとSodium向け、無料。">
-<meta property="og:title" content="Tomoshibi Shaders">
-<meta property="og:description" content="マイクラのブロックらしさはそのままに、光を変えるシェーダー。色つきの灯り、毎日違う空、水、夜空。IrisとSodium向け、無料。">
-<link rel="icon" href="img/icon.png">
+<title>Tomoshibi Shaders｜マイクラの影MOD（シェーダー）Minecraft 26.4対応</title>
+<meta name="description" content="マイクラJava版の無料の影MOD（シェーダー）。Minecraft 26.4とIrisで動きます。灯りごとに違う光の色、毎日変わる空、水、夜空。軽い設定もあります。">
+<link rel="canonical" href="https://tomoshibi-shaders.com/">
+<link rel="alternate" hreflang="ja" href="https://tomoshibi-shaders.com/">
+<link rel="alternate" hreflang="en" href="https://tomoshibi-shaders.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://tomoshibi-shaders.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomoshibi-shaders.com/">
+<meta property="og:site_name" content="Tomoshibi Shaders">
+<meta property="og:title" content="Tomoshibi Shaders｜マイクラの影MOD（シェーダー）Minecraft 26.4対応">
+<meta property="og:description" content="マイクラJava版の無料の影MOD（シェーダー）。Minecraft 26.4とIrisで動きます。灯りごとに違う光の色、毎日変わる空、水、夜空。軽い設定もあります。">
+<meta property="og:image" content="https://tomoshibi-shaders.com/img/sunset.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Tomoshibi Shaders", "url": "https://tomoshibi-shaders.com/"}, {"@type": "SoftwareApplication", "name": "Tomoshibi Shaders", "description": "マイクラJava版の無料の影MOD（シェーダー）。Minecraft 26.4とIrisで動きます。灯りごとに違う光の色、毎日変わる空、水、夜空。軽い設定もあります。", "url": "https://tomoshibi-shaders.com/", "image": "https://tomoshibi-shaders.com/img/sunset.jpg", "applicationCategory": "GameApplication", "operatingSystem": "Minecraft Java Edition 26.4, Iris", "softwareVersion": "0.4.0", "downloadUrl": "https://tomoshibi-shaders.com/TomoshibiShaders_v0.4.0.zip", "sameAs": "https://www.curseforge.com/minecraft/shaders/tomoshibi", "author": {"@type": "Person", "name": "abyss"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<link rel="icon" href="/img/icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
@@ -29,7 +39,7 @@ nav a:hover{color:var(--flame)}
 #tongue{margin-left:6px;padding:4px 12px;border:1px solid #edf1f680;border-radius:99px;background:#0c162680;color:inherit;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
 #tongue:hover{border-color:var(--flame);color:var(--flame)}
 nav,.hero{text-shadow:0 1px 10px #070d18}
-.hero{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:20px;padding:96px 20px 72px;background:linear-gradient(#0006,#0000 30%,#0c162600 45%,#0c162640 62%,#0c1626a6 80%,#0c1626eb 93%,var(--b)),url(img/night.jpg) 50% 50%/cover #101726}
+.hero{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:20px;padding:96px 20px 72px;background:linear-gradient(#0006,#0000 30%,#0c162600 45%,#0c162640 62%,#0c1626a6 80%,#0c1626eb 93%,var(--b)),url(/img/night.jpg) 50% 50%/cover #101726}
 h1{font-size:clamp(46px,7vw,84px);line-height:1.15}
 .hero p{max-width:28em;font:500 clamp(17px,1.7vw,21px)/1.8 var(--serif)}
 .btn{display:inline-block;padding:11px 32px;border:2px solid var(--flame);border-radius:99px;background:#0c1626cc;text-decoration:none;font-weight:700;text-shadow:none;transition:background .2s,color .2s}
@@ -90,145 +100,12 @@ footer .ask a{color:#ff9d4d}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<nav aria-label="メニュー"><b>Tomoshibi</b><a href="#light">灯り</a><a href="#scenes">景色</a><a href="#quality">画質</a><a href="#install">入れ方</a><a href="https://discord.gg/s8kKW5tFqK">Discord</a><button id="tongue" type="button" lang="en">English</button></nav>
+<nav aria-label="メニュー"><b>Tomoshibi</b><a href="#light">灯り</a><a href="#scenes">景色</a><a href="#quality">画質</a><a href="#install">入れ方</a><a href="https://discord.gg/s8kKW5tFqK">Discord</a><a id="tongue" href="/en/" hreflang="en" lang="en">English</a></nav>
 <header class="hero"><div class="in-view">
 <h1>Tomoshibi Shaders</h1>
 <p>マイクラのブロックらしさはそのままに、光を変えるシェーダー。名前は日本語の「灯火」からつけました。</p>
-<div class="go"><a class="btn dl" href="TomoshibiShaders_v0.4.0.zip" download>ダウンロード</a><a class="btn" href="https://discord.gg/s8kKW5tFqK"><svg class="dc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discordに参加する</a></div>
+<div class="go"><a class="btn dl" href="/TomoshibiShaders_v0.4.0.zip" download>ダウンロード</a><a class="btn" href="https://discord.gg/s8kKW5tFqK"><svg class="dc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discordに参加する</a></div>
 </div></header>
-<script>{
-// 日本語と英語の切り替え。左が日本語、右が英語。文を直す時は、本文とここの両方を直す
-const en={
-"メニュー":"Menu",
-"灯り":"Lights",
-"景色":"Scenes",
-"画質":"Quality",
-"入れ方":"Install",
-"マイクラのブロックらしさはそのままに、光を変えるシェーダー。名前は日本語の「灯火」からつけました。":"A shader that keeps the blocky look of Minecraft and changes its light. Tomoshibi means “a small light” in Japanese.",
-"ダウンロード":"Download",
-"Discordに参加する":"Join the Discord",
-"ダウンロードと入れ方":"Download and install",
-"無料です。CurseForgeで公開しました。Modrinthは審査を待っています。":"Free. Available on CurseForge. The Modrinth page is waiting for review.",
-"zipをダウンロード":"Download the zip",
-"CurseForgeのページ":"CurseForge page",
-"v0.4.0、約11MB":"v0.4.0, about 11 MB",
-"zipをフォルダに入れる":"Put the zip in the folder",
-"<code>.minecraft/shaderpacks/</code> に、解凍せずそのまま入れます。":"Place it in <code>.minecraft/shaderpacks/</code> without unpacking it.",
-"ゲームで選ぶ":"Select it in the game",
-"ビデオ設定のシェーダーパックから、Tomoshibi Shadersを選びます。":"Open Video Settings, then Shader Packs, and choose Tomoshibi Shaders.",
-"重い時は画質を下げる":"Lower the quality if it runs slowly",
-"シェーダーの設定でLowかPotatoにします。色つきの光は、影がオンの時だけ使えます。":"Choose Low or Potato in the shader settings. Colored lighting needs shadows on.",
-"必要なもの":"You need",
-"IrisとSodium":"Iris and Sodium",
-"確認した版":"Tested on",
-"Minecraft 26.4、Iris 1.12.4":"Minecraft 26.4, Iris 1.12.4",
-"使えないもの":"Not supported",
-"OptiFineには対応していません":"OptiFine",
-"灯りごとに、光の色が違う":"Every lamp glows in its own color",
-"光はまわりのブロックだけでなく、空気も染めます。手に持った灯りも、置いた時と同じ色で照らします。":"The light colors the air as well as the blocks around it. A lamp in your hand shines in the same color as when you place it.",
-"氷の洞窟":"Ice cave",
-"氷に囲まれると、空気が青くかすみ、光の筋が差します。":"Surrounded by ice, the air turns to blue haze and rays of light come through.",
-"青くかすむ氷の洞窟。つららが白く光り、奥から淡い光が差す":"An ice cave in blue haze, with icicles glowing white and pale light coming from the back",
-"毎日違う空":"A different sky every day",
-"雲の形は日によって変わります。晴れた日の小さな雲、高い所のうろこ雲、中から光る雷雲。":"Clouds change shape from day to day: small clouds on fair days, mackerel skies high up, thunderclouds lit from inside.",
-"金色の雲が広がる夕焼けと、川のある森":"A sunset with golden clouds over a forest and a river",
-"夕焼け":"Sunset",
-"落ち着いた金色。沈んだあとは桃色から青灰色へ。":"Muted gold, then pink to blue-gray after the sun goes down.",
-"星と天の川":"Stars and the Milky Way",
-"細かくまたたく星と、空を横切る天の川。":"Small twinkling stars, with the Milky Way across the sky.",
-"月":"Moon",
-"NASAの月の画像から作った模様。":"Its surface is made from NASA images of the moon.",
-"オーロラ":"Aurora",
-"夜空にかかる、淡い緑の光。":"Faint green light in the night sky.",
-"風で波が立ち、水の中には光が差す":"Waves in the wind, light under the water",
-"もぐると青くかすみ、光の筋がゆれて、海の底に網目の光が落ちます。":"Dive in and you find blue haze, swaying rays of light and a net of light on the sea floor.",
-"水面から光の筋が差し込む、昆布の生えた海の底":"Rays of light falling from the surface onto a sea floor with kelp",
-"場所で変わる色":"Colors that change by place",
-"沼、暖かい海、冷たい海、洞窟で水の中の色が違います。":"Swamps, warm seas, cold seas and caves each have their own underwater color.",
-"雨の日":"Rainy days",
-"水面に輪が広がり、濡れた地面に灯りが伸びます。":"Rings spread on the water and lamplight stretches across the wet ground.",
-"映り込み":"Reflections",
-"画面の外にある壁や木も、本物の模様で映します。":"Walls and trees outside the screen are reflected too, with their real textures.",
-"氷と金属と宝石":"Ice, metal and gems",
-"材質ごとに映り方が違い、強さを1つずつ変えられます。":"Each material reflects in its own way, and you can set the strength of each one.",
-"スクリーンショット。横にスライドできます":"Screenshots. Slide sideways to see more",
-"夕暮れのネザーゲート":"Nether portal at dusk",
-"古代都市":"Ancient city",
-"青緑の光が空気に広がる古代都市。奥にろうそくのオレンジの光が並ぶ":"An ancient city with blue-green light in the air and a row of orange candlelight at the back",
-"ジ・エンド":"The End",
-"夜のサンゴ礁":"Coral reef at night",
-"エンドポータル":"End portal",
-"歪んだ森":"Warped forest",
-"夕方の海":"Evening sea",
-"昼の海と雲":"Sea and clouds by day",
-"ネザーの荒地":"Nether wastes",
-"溶岩が天井から流れ落ちる、赤く暗いネザーの荒地":"The dark red nether wastes, with lava falling from the ceiling",
-"真紅の森":"Crimson forest",
-"溶岩とグロウストーンに照らされた真紅の森":"A crimson forest lit by lava and glowstone",
-"ソウルサンドの谷":"Soul sand valley",
-"青い炎がともる、暗いソウルサンドの谷":"A dark soul sand valley with blue flames",
-"玄武岩デルタ":"Basalt deltas",
-"溶岩の海が広がる玄武岩デルタ":"Basalt deltas with a wide sea of lava",
-"マングローブの沼":"Mangrove swamp",
-"木々が水面に映るマングローブの沼":"A mangrove swamp with trees reflected in the water",
-"夕焼けの海":"Sea at sunset",
-"金色の夕焼けが映る海":"A sea reflecting a golden sunset",
-"パソコンに合わせて選べる4つの画質":"Four quality levels to suit your PC",
-"Potatoがいちばん軽く、Highがいちばんきれいです。迷ったらMediumから試してください。":"Potato is the lightest and High looks the best. If you are not sure, start with Medium.",
-"影、色つきの光、映り込みをすべて切った、いちばん軽い設定。雲は平ら。":"The lightest setting: no shadows, colored lighting or reflections. Flat clouds.",
-"影と色つきの光あり。光が届く範囲はまわり3チャンク。雲は平ら。":"Shadows and colored lighting, which reaches 3 chunks around you. Flat clouds.",
-"最初の設定":"Default",
-"立体の雲、光の筋、色づく空気、映り込みがそろう設定。色つきの光は6チャンク。":"Volumetric clouds, light rays, colored air and reflections. Colored lighting reaches 6 chunks.",
-"影はなめらかで遠くまで、雲は細かく。色つきの光は12チャンク。":"Smoother shadows that reach farther, and finer clouds. Colored lighting reaches 12 chunks.",
-"次の版に入るもの":"Coming in the next version",
-"開発中の版で動いている機能です。今のv0.4.0には入っていません。":"These already work in the development version. They are not in v0.4.0.",
-"夜の星雲":"Night nebula",
-"青いガスに金色のふち。形は夜ごとに変わります。":"Blue gas with golden edges. Its shape changes every night.",
-"流れ星":"Shooting stars",
-"真上も通り、時には地平線から地平線まで流れます。":"They also pass right overhead, and sometimes cross from horizon to horizon.",
-"道具とアイテムの質感":"Tools and items",
-"手に持った物や額縁の中の物に、ツヤと映り込みがつきます。":"Things in your hand and in item frames get gloss and reflections.",
-"クリーキングの心臓":"Creaking heart",
-"ドクン、ドクンとゆっくり脈打つ光。":"A light that beats slowly, like a pulse.",
-"新しい版のお知らせはDiscordで":"News of new versions on Discord",
-"質問や不具合の報告も、ここで受けつけています。":"Questions and bug reports are welcome there too.",
-"動画、配信、スクリーンショットに自由に使えます。動画や配信で使う時は、説明欄などにこのサイトのURLを貼ってください。":"You are free to use it in videos, streams and screenshots. If you use it in a video or stream, please put the URL of this site in the description.",
-"月の画像：NASA's Scientific Visualization StudioのCGI Moon Kitから作成。NASAがこのパックを推薦しているわけではありません。雲はSixthSurgeさんのPhoton Shadersを、画面の外の映り込みはComplementaryの考え方を参考にしました。どちらもコードは写していません。":"Moon image: made from the CGI Moon Kit by NASA's Scientific Visualization Studio. NASA does not endorse this pack. The clouds were made with Photon Shaders by SixthSurge as a reference, and the off-screen reflections follow an idea from Complementary. No code was copied from either.",
-"Minecraftの公式の製品ではなく、MojangやMicrosoftとは関係ありません。制作：abyss":"Not an official Minecraft product. Not associated with Mojang or Microsoft. Made by abyss",
-"松明":"Torch",
-"松明の光に照らされた白い部屋":"A white room lit by: torch",
-"魂の松明":"Soul torch",
-"魂の松明の光に照らされた白い部屋":"A white room lit by: soul torch",
-"銅の松明":"Copper torch",
-"銅の松明の光に照らされた白い部屋":"A white room lit by: copper torch",
-"レッドストーントーチ":"Redstone torch",
-"レッドストーントーチの光に照らされた白い部屋":"A white room lit by: redstone torch",
-"シーランタン":"Sea lantern",
-"シーランタンの光に照らされた白い部屋":"A white room lit by: sea lantern",
-"黄土色のフロッグライト":"Ochre froglight",
-"黄土色のフロッグライトの光に照らされた白い部屋":"A white room lit by: ochre froglight",
-"新緑色のフロッグライト":"Verdant froglight",
-"新緑色のフロッグライトの光に照らされた白い部屋":"A white room lit by: verdant froglight",
-"真珠色のフロッグライト":"Pearlescent froglight",
-"真珠色のフロッグライトの光に照らされた白い部屋":"A white room lit by: pearlescent froglight",
-"泣く黒曜石":"Crying obsidian",
-"泣く黒曜石の光に照らされた白い部屋":"A white room lit by: crying obsidian",
-"グロウストーン":"Glowstone",
-"グロウストーンの光に照らされた白い部屋":"A white room lit by: glowstone"
-};
-const all=[],btn=document.getElementById('tongue');
-let now;try{now=localStorage.tongue}catch{}
-if(now!=='ja'&&now!=='en')now=/^ja/i.test(navigator.language)?'ja':'en';
-const show=()=>{for(const [set,ja] of all)set(now==='en'?en[ja]:ja);document.documentElement.lang=now;btn.textContent=now==='en'?'日本語':'English';btn.lang=now==='en'?'ja':'en'};
-window.addTongue=(...roots)=>{for(const root of roots)for(const e of [root,...root.querySelectorAll('*')]){
-if(e===btn||e.tagName==='SCRIPT')continue;
-for(const a of ['alt','aria-label']){const v=e.getAttribute(a);if(en[v])all.push([x=>e.setAttribute(a,x),v])}
-const h=e.innerHTML.trim();if(en[h]){all.push([x=>{e.innerHTML=x},h]);continue}
-for(const n of e.childNodes)if(n.nodeType===3){const v=n.data.trim();if(en[v])all.push([x=>{n.data=x},v])}
-}show()};
-btn.addEventListener('click',()=>{now=now==='en'?'ja':'en';try{localStorage.tongue=now}catch{}dispatchEvent(new Event('tongue'));show();dispatchEvent(new Event('resize'))});
-addTongue(document.querySelector('nav'),document.querySelector('header'));
-}</script>
 <script>{
 const box=document.querySelector('.in-view'),h=box.querySelector('h1'),p=box.querySelector('p'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // スクロールで薄く、戻ると濃く
@@ -239,8 +116,8 @@ box.classList.add('move');p.classList.add('wait');
 // 名前：1文字ずつ
 const name=h.textContent;h.setAttribute('aria-label',name);let i=0;
 h.innerHTML=name.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap">${[...w].map(c=>`<i style="--i:${i++}">${c}</i>`).join('')}</span>`).join(' ');
-// キャッチコピー：行ごとに、左から書いていく。途中で言葉を切り替えたら、そこでやめる
-let quit=false,start=0;addEventListener('tongue',()=>{quit=true;clearTimeout(start);p.classList.remove('wait')},{once:true});
+// キャッチコピー：行ごとに、左から書いていく
+let quit=false,start=0;
 const copy=p.textContent;
 Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{if(!quit)start=setTimeout(()=>{
 const t=p.firstChild,g=document.createRange(),lines=[];let y=-99;
@@ -255,8 +132,8 @@ const done=()=>{if(!quit)p.textContent=copy;removeEventListener('resize',done)};
 }</script>
 <main>
 <section id="install"><h2>ダウンロードと入れ方</h2>
-<p class="lead">無料です。CurseForgeで公開しました。Modrinthは審査を待っています。</p>
-<div class="go"><a class="btn dl" href="TomoshibiShaders_v0.4.0.zip" download>zipをダウンロード</a><a class="btn" href="https://www.curseforge.com/minecraft/shaders/tomoshibi">CurseForgeのページ</a></div>
+<p class="lead">Minecraft Java版の影MOD（シェーダー）です。無料で、最新版のv0.4.0はMinecraft 26.4で動きます。CurseForgeで公開しました。Modrinthは審査を待っています。</p>
+<div class="go"><a class="btn dl" href="/TomoshibiShaders_v0.4.0.zip" download>zipをダウンロード</a><a class="btn" href="https://www.curseforge.com/minecraft/shaders/tomoshibi">CurseForgeのページ</a></div>
 <p class="ver">v0.4.0、約11MB</p>
 <ol class="how">
 <li><h3>zipをフォルダに入れる</h3><p><code>.minecraft/shaderpacks/</code> に、解凍せずそのまま入れます。</p></li>
@@ -269,23 +146,23 @@ const done=()=>{if(!quit)p.textContent=copy;removeEventListener('resize',done)};
 <section id="light"><h2>灯りごとに、光の色が違う</h2>
 <p class="lead">光はまわりのブロックだけでなく、空気も染めます。手に持った灯りも、置いた時と同じ色で照らします。</p>
 <div class="two">
-<figure><figcaption>松明</figcaption><img src="img/lamp-torch.jpg" alt="松明の光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>魂の松明</figcaption><img src="img/lamp-soul_torch.jpg" alt="魂の松明の光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>銅の松明</figcaption><img src="img/lamp-copper_torch.jpg" alt="銅の松明の光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>レッドストーントーチ</figcaption><img src="img/lamp-redstone_torch.jpg" alt="レッドストーントーチの光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>シーランタン</figcaption><img src="img/lamp-sea_lantern.jpg" alt="シーランタンの光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>黄土色のフロッグライト</figcaption><img src="img/lamp-ochre_froglight.jpg" alt="黄土色のフロッグライトの光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>新緑色のフロッグライト</figcaption><img src="img/lamp-verdant_froglight.jpg" alt="新緑色のフロッグライトの光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>真珠色のフロッグライト</figcaption><img src="img/lamp-pearlescent_froglight.jpg" alt="真珠色のフロッグライトの光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>泣く黒曜石</figcaption><img src="img/lamp-crying_obsidian.jpg" alt="泣く黒曜石の光に照らされた白い部屋" width="1600" height="900"></figure>
-<figure><figcaption>グロウストーン</figcaption><img src="img/lamp-glowstone.jpg" alt="グロウストーンの光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>松明</figcaption><img src="/img/lamp-torch.jpg" alt="松明の光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>魂の松明</figcaption><img src="/img/lamp-soul_torch.jpg" alt="魂の松明の光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>銅の松明</figcaption><img src="/img/lamp-copper_torch.jpg" alt="銅の松明の光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>レッドストーントーチ</figcaption><img src="/img/lamp-redstone_torch.jpg" alt="レッドストーントーチの光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>シーランタン</figcaption><img src="/img/lamp-sea_lantern.jpg" alt="シーランタンの光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>黄土色のフロッグライト</figcaption><img src="/img/lamp-ochre_froglight.jpg" alt="黄土色のフロッグライトの光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>新緑色のフロッグライト</figcaption><img src="/img/lamp-verdant_froglight.jpg" alt="新緑色のフロッグライトの光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>真珠色のフロッグライト</figcaption><img src="/img/lamp-pearlescent_froglight.jpg" alt="真珠色のフロッグライトの光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>泣く黒曜石</figcaption><img src="/img/lamp-crying_obsidian.jpg" alt="泣く黒曜石の光に照らされた白い部屋" width="1600" height="900"></figure>
+<figure><figcaption>グロウストーン</figcaption><img src="/img/lamp-glowstone.jpg" alt="グロウストーンの光に照らされた白い部屋" width="1600" height="900"></figure>
 </div>
-<figure class="big"><img src="img/ice-cave-wide.jpg" alt="青くかすむ氷の洞窟。つららが白く光り、奥から淡い光が差す" width="2000" height="1125"><figcaption>氷の洞窟</figcaption><p>氷に囲まれると、空気が青くかすみ、光の筋が差します。</p></figure>
+<figure class="big"><img src="/img/ice-cave-wide.jpg" alt="青くかすむ氷の洞窟。つららが白く光り、奥から淡い光が差す" width="2000" height="1125"><figcaption>氷の洞窟</figcaption><p>氷に囲まれると、空気が青くかすみ、光の筋が差します。</p></figure>
 </section>
 
 <section><h2>毎日違う空</h2>
 <p class="lead">雲の形は日によって変わります。晴れた日の小さな雲、高い所のうろこ雲、中から光る雷雲。</p>
-<img class="pic" src="img/sunset.jpg" alt="金色の雲が広がる夕焼けと、川のある森" width="1600" height="900">
+<img class="pic" src="/img/sunset.jpg" alt="金色の雲が広がる夕焼けと、川のある森" width="1600" height="900">
 <ul class="pts">
 <li><h3>夕焼け</h3><p>落ち着いた金色。沈んだあとは桃色から青灰色へ。</p></li>
 <li><h3>星と天の川</h3><p>細かくまたたく星と、空を横切る天の川。</p></li>
@@ -296,7 +173,7 @@ const done=()=>{if(!quit)p.textContent=copy;removeEventListener('resize',done)};
 
 <section><h2>風で波が立ち、水の中には光が差す</h2>
 <p class="lead">もぐると青くかすみ、光の筋がゆれて、海の底に網目の光が落ちます。</p>
-<img class="pic" src="img/underwater.jpg" alt="水面から光の筋が差し込む、昆布の生えた海の底" width="1600" height="900">
+<img class="pic" src="/img/underwater.jpg" alt="水面から光の筋が差し込む、昆布の生えた海の底" width="1600" height="900">
 <ul class="pts">
 <li><h3>場所で変わる色</h3><p>沼、暖かい海、冷たい海、洞窟で水の中の色が違います。</p></li>
 <li><h3>雨の日</h3><p>水面に輪が広がり、濡れた地面に灯りが伸びます。</p></li>
@@ -307,20 +184,20 @@ const done=()=>{if(!quit)p.textContent=copy;removeEventListener('resize',done)};
 
 <section id="scenes"><h2 lang="en">Screenshots</h2>
 <div class="shots" id="shots" tabindex="0" role="region" aria-label="スクリーンショット。横にスライドできます">
-<figure><img draggable="false" src="img/nether-portal.jpg" alt="夕暮れのネザーゲート" width="1600" height="900"><figcaption>夕暮れのネザーゲート</figcaption></figure>
-<figure><img draggable="false" src="img/city.jpg" alt="青緑の光が空気に広がる古代都市。奥にろうそくのオレンジの光が並ぶ" width="1600" height="900"><figcaption>古代都市</figcaption></figure>
-<figure><img draggable="false" src="img/end.jpg" alt="ジ・エンド" width="1600" height="900"><figcaption>ジ・エンド</figcaption></figure>
-<figure><img draggable="false" src="img/coral.jpg" alt="夜のサンゴ礁" width="1600" height="900"><figcaption>夜のサンゴ礁</figcaption></figure>
-<figure><img draggable="false" src="img/end-portal.jpg" alt="エンドポータル" width="1600" height="900"><figcaption>エンドポータル</figcaption></figure>
-<figure><img draggable="false" src="img/warped.jpg" alt="歪んだ森" width="1600" height="900"><figcaption>歪んだ森</figcaption></figure>
-<figure><img draggable="false" src="img/sunset-sea.jpg" alt="夕方の海" width="1600" height="900"><figcaption>夕方の海</figcaption></figure>
-<figure><img draggable="false" src="img/sea.jpg" alt="昼の海と雲" width="1600" height="900"><figcaption>昼の海と雲</figcaption></figure>
-<figure><img draggable="false" src="img/nether-wastes.jpg" alt="溶岩が天井から流れ落ちる、赤く暗いネザーの荒地" width="1600" height="900"><figcaption>ネザーの荒地</figcaption></figure>
-<figure><img draggable="false" src="img/crimson.jpg" alt="溶岩とグロウストーンに照らされた真紅の森" width="1600" height="900"><figcaption>真紅の森</figcaption></figure>
-<figure><img draggable="false" src="img/soul-valley.jpg" alt="青い炎がともる、暗いソウルサンドの谷" width="1600" height="900"><figcaption>ソウルサンドの谷</figcaption></figure>
-<figure><img draggable="false" src="img/basalt.jpg" alt="溶岩の海が広がる玄武岩デルタ" width="1600" height="900"><figcaption>玄武岩デルタ</figcaption></figure>
-<figure><img draggable="false" src="img/mangrove.jpg" alt="木々が水面に映るマングローブの沼" width="1600" height="900"><figcaption>マングローブの沼</figcaption></figure>
-<figure><img draggable="false" src="img/golden-sea.jpg" alt="金色の夕焼けが映る海" width="1600" height="900"><figcaption>夕焼けの海</figcaption></figure>
+<figure><img draggable="false" src="/img/nether-portal.jpg" alt="夕暮れのネザーゲート" width="1600" height="900"><figcaption>夕暮れのネザーゲート</figcaption></figure>
+<figure><img draggable="false" src="/img/city.jpg" alt="青緑の光が空気に広がる古代都市。奥にろうそくのオレンジの光が並ぶ" width="1600" height="900"><figcaption>古代都市</figcaption></figure>
+<figure><img draggable="false" src="/img/end.jpg" alt="ジ・エンド" width="1600" height="900"><figcaption>ジ・エンド</figcaption></figure>
+<figure><img draggable="false" src="/img/coral.jpg" alt="夜のサンゴ礁" width="1600" height="900"><figcaption>夜のサンゴ礁</figcaption></figure>
+<figure><img draggable="false" src="/img/end-portal.jpg" alt="エンドポータル" width="1600" height="900"><figcaption>エンドポータル</figcaption></figure>
+<figure><img draggable="false" src="/img/warped.jpg" alt="歪んだ森" width="1600" height="900"><figcaption>歪んだ森</figcaption></figure>
+<figure><img draggable="false" src="/img/sunset-sea.jpg" alt="夕方の海" width="1600" height="900"><figcaption>夕方の海</figcaption></figure>
+<figure><img draggable="false" src="/img/sea.jpg" alt="昼の海と雲" width="1600" height="900"><figcaption>昼の海と雲</figcaption></figure>
+<figure><img draggable="false" src="/img/nether-wastes.jpg" alt="溶岩が天井から流れ落ちる、赤く暗いネザーの荒地" width="1600" height="900"><figcaption>ネザーの荒地</figcaption></figure>
+<figure><img draggable="false" src="/img/crimson.jpg" alt="溶岩とグロウストーンに照らされた真紅の森" width="1600" height="900"><figcaption>真紅の森</figcaption></figure>
+<figure><img draggable="false" src="/img/soul-valley.jpg" alt="青い炎がともる、暗いソウルサンドの谷" width="1600" height="900"><figcaption>ソウルサンドの谷</figcaption></figure>
+<figure><img draggable="false" src="/img/basalt.jpg" alt="溶岩の海が広がる玄武岩デルタ" width="1600" height="900"><figcaption>玄武岩デルタ</figcaption></figure>
+<figure><img draggable="false" src="/img/mangrove.jpg" alt="木々が水面に映るマングローブの沼" width="1600" height="900"><figcaption>マングローブの沼</figcaption></figure>
+<figure><img draggable="false" src="/img/golden-sea.jpg" alt="金色の夕焼けが映る海" width="1600" height="900"><figcaption>夕焼けの海</figcaption></figure>
 </div></section>
 
 <section id="quality"><h2>パソコンに合わせて選べる4つの画質</h2>
@@ -386,7 +263,6 @@ const drop=e=>{if(!hold)return;const h=hold,d=e.clientX-h.x;hold=null;g.classLis
 g.addEventListener('pointerup',drop);g.addEventListener('pointercancel',drop);
 g.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();slide((moving?to:near())+d)}});
 }</script>
-<script>addTongue(document.querySelector('main'),document.querySelector('footer'))</script>
 <script>{
 // 下の文字と写真も、画面の上へ近づくほど薄く、戻ると濃く（文字は真ん中、写真は下のはしの位置で決める）
 const t=[...document.querySelectorAll('section h2,.lead,section .btn,.ver,.how li,.need div,figcaption,.big p,.pts li,.sets h3,.sets small,.sets p,footer p,section img')];

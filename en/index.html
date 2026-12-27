@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tomoshibi Shaders | Free Minecraft 26.4 shader pack for Iris</title>
+<meta name="description" content="A free shader pack for Minecraft Java 26.4 with Iris. Every lamp glows in its own color, with skies that change every day, water and starry nights. Light settings included.">
+<link rel="canonical" href="https://tomoshibi-shaders.com/en/">
+<link rel="alternate" hreflang="ja" href="https://tomoshibi-shaders.com/">
+<link rel="alternate" hreflang="en" href="https://tomoshibi-shaders.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://tomoshibi-shaders.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomoshibi-shaders.com/en/">
+<meta property="og:site_name" content="Tomoshibi Shaders">
+<meta property="og:title" content="Tomoshibi Shaders | Free Minecraft 26.4 shader pack for Iris">
+<meta property="og:description" content="A free shader pack for Minecraft Java 26.4 with Iris. Every lamp glows in its own color, with skies that change every day, water and starry nights. Light settings included.">
+<meta property="og:image" content="https://tomoshibi-shaders.com/img/sunset.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Tomoshibi Shaders", "url": "https://tomoshibi-shaders.com/"}, {"@type": "SoftwareApplication", "name": "Tomoshibi Shaders", "description": "A free shader pack for Minecraft Java 26.4 with Iris. Every lamp glows in its own color, with skies that change every day, water and starry nights. Light settings included.", "url": "https://tomoshibi-shaders.com/en/", "image": "https://tomoshibi-shaders.com/img/sunset.jpg", "applicationCategory": "GameApplication", "operatingSystem": "Minecraft Java Edition 26.4, Iris", "softwareVersion": "0.4.0", "downloadUrl": "https://tomoshibi-shaders.com/TomoshibiShaders_v0.4.0.zip", "sameAs": "https://www.curseforge.com/minecraft/shaders/tomoshibi", "author": {"@type": "Person", "name": "abyss"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<link rel="icon" href="/img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--a:#13233a;--b:#0c1626;--m:#101d30;--ink:#edf1f6;--soft:#b4c1d2;--flame:#ff9d4d;--line:#2b3d57;--serif:"Shippori Mincho","Yu Mincho",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--a);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;text-align:center}
+img{background:#1b2f4d;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,p,dd,figcaption{line-break:strict;word-break:auto-phrase;text-wrap:balance}
+ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--flame);outline-offset:4px}
+h2,figcaption{font-family:var(--serif);font-weight:600}
+h1,nav b{font-family:Marcellus,var(--serif);font-weight:400}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.4}
+h3{font:600 20px/1.5 var(--serif)}
+nav{position:absolute;z-index:1;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px max(4vw,16px)}
+nav b{font-size:20px;margin-right:auto}
+nav a{padding:10px;text-decoration:none;font-size:15px}
+nav a:hover{color:var(--flame)}
+#tongue{margin-left:6px;padding:4px 12px;border:1px solid #edf1f680;border-radius:99px;background:#0c162680;color:inherit;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+#tongue:hover{border-color:var(--flame);color:var(--flame)}
+nav,.hero{text-shadow:0 1px 10px #070d18}
+.hero{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:20px;padding:96px 20px 72px;background:linear-gradient(#0006,#0000 30%,#0c162600 45%,#0c162640 62%,#0c1626a6 80%,#0c1626eb 93%,var(--b)),url(/img/night.jpg) 50% 50%/cover #101726}
+h1{font-size:clamp(46px,7vw,84px);line-height:1.15}
+.hero p{max-width:28em;font:500 clamp(17px,1.7vw,21px)/1.8 var(--serif)}
+.btn{display:inline-block;padding:11px 32px;border:2px solid var(--flame);border-radius:99px;background:#0c1626cc;text-decoration:none;font-weight:700;text-shadow:none;transition:background .2s,color .2s}
+.dl{background:var(--flame);color:#1c0d00}.dl:hover{background:#ffb273}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dc{width:1.35em;height:1.35em;margin-right:.5em;vertical-align:-.32em;fill:currentColor}
+.ver{margin-top:10px;font-size:14px;color:var(--soft)}
+.btn:not(.dl):hover{background:var(--flame);color:#0c1626}
+section{--c:var(--a);--glow:#6f7dff38;position:relative;padding:112px max(4vw,16px);background:linear-gradient(var(--m),var(--c) 260px,var(--c) calc(100% - 260px),var(--m))}
+section:nth-of-type(odd){--c:var(--b);--glow:#35c2a62e}
+section:first-of-type{background:linear-gradient(var(--b),var(--b) calc(100% - 260px),var(--m))}
+section+section::before{content:"";position:absolute;inset:-280px 0 auto;height:560px;background:radial-gradient(70% 50% at 18% 50%,var(--glow),#0000);pointer-events:none}
+section:nth-of-type(odd)::before{background:radial-gradient(70% 50% at 82% 50%,var(--glow),#0000)}
+section>*{position:relative;z-index:1;max-width:960px;margin-inline:auto}
+.lead{max-width:44em;margin-top:16px;color:var(--soft)}
+section>.btn,section>.go{margin-top:24px}
+section[id]{scroll-margin-top:100px}
+.pic{margin-top:40px}
+.need{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin-top:48px}
+.need dt{color:var(--soft)}
+.how,.pts,.sets{display:grid;gap:32px 40px;margin-top:48px}
+.how{grid-template-columns:repeat(3,1fr);counter-reset:n}
+.how li::before{counter-increment:n;content:counter(n);display:block;font:32px/1.4 Marcellus,var(--serif);color:var(--flame)}
+.pts{grid-template-columns:1fr 1fr}
+.how p,.pts p,.sets p{margin-top:4px;color:var(--soft)}
+code{font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 8px;margin-top:48px}
+.two figure{display:flex;flex-direction:column}
+.two figcaption{margin:auto 0 6px;font-size:20px;line-height:1.4}
+.big{margin-top:56px}.big figcaption{margin-top:16px;font-size:24px;line-height:1.4}.big p{color:var(--soft)}
+.shots{--w:min(82vw,960px);position:relative;display:flex;gap:16px;max-width:none;margin:40px calc(-1*max(4vw,16px)) 0;padding-inline:calc((100% - var(--w))/2 + max(4vw,16px));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{flex:none;width:var(--w);scroll-snap-align:center}
+.shots.free{scroll-snap-type:none}
+.shots.hold{cursor:grabbing}
+.shots figcaption{margin-top:10px;font-size:16px;color:var(--soft)}
+.sets{grid-template-columns:repeat(4,1fr);gap:12px}
+.sets div{padding:24px 18px;border:2px solid var(--line);border-radius:16px}
+.sets .d{border-color:var(--flame)}
+.sets h3{font:26px/1.4 Marcellus,var(--serif)}
+.sets small{color:var(--flame);font-weight:700}
+footer{padding:150px max(4vw,16px) 48px;font-size:13px;color:var(--soft);background:linear-gradient(var(--m),#070d18 220px)}
+footer .in{max-width:760px;margin:auto;display:grid;gap:12px}
+footer .ask{font-size:16px;line-height:1.9;color:#fff;margin-bottom:12px}
+footer .ask a{color:#ff9d4d}
+@media(max-width:820px){.sets{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
+@media(max-width:560px){section{padding-block:88px}nav{justify-content:center;flex-wrap:wrap;gap:0}nav a{padding-inline:6px;white-space:nowrap}nav b{display:none}.two figcaption{font-size:15px}.pts{grid-template-columns:1fr}.shots{gap:10px}}
+@media(max-width:400px){.sets{grid-template-columns:1fr}}
+.in-view{display:grid;justify-items:center;gap:20px}
+.move h1 i{display:inline-block;font-style:normal;animation:name 1.8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*75ms + .2s)}
+.move .wait{visibility:hidden}
+.move .go{animation:up 1.2s 1s ease-out backwards}
+.ln{display:block;width:max-content;margin-inline:auto;white-space:nowrap}
+.ln span{display:block;-webkit-mask:linear-gradient(90deg,#000 47%,#0000 53%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 47%,#0000 53%) 100% 0/220% 100% no-repeat;animation:write var(--t) var(--d) linear forwards}
+@keyframes name{from{opacity:0;filter:blur(14px);transform:translateY(.12em)}}
+@keyframes up{from{opacity:0}}
+@keyframes write{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Menu"><b>Tomoshibi</b><a href="#light">Lights</a><a href="#scenes">Scenes</a><a href="#quality">Quality</a><a href="#install">Install</a><a href="https://discord.gg/s8kKW5tFqK">Discord</a><a id="tongue" href="/" hreflang="ja" lang="ja">日本語</a></nav>
+<header class="hero"><div class="in-view">
+<h1>Tomoshibi Shaders</h1>
+<p>A shader that keeps the blocky look of Minecraft and changes its light. Tomoshibi means “a small light” in Japanese.</p>
+<div class="go"><a class="btn dl" href="/TomoshibiShaders_v0.4.0.zip" download>Download</a><a class="btn" href="https://discord.gg/s8kKW5tFqK"><svg class="dc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Join the Discord</a></div>
+</div></header>
+<script>{
+const box=document.querySelector('.in-view'),h=box.querySelector('h1'),p=box.querySelector('p'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// スクロールで薄く、戻ると濃く
+let tick=0;const fade=()=>{tick=0;const k=Math.min(1,Math.max(0,scrollY/(innerHeight*.6)));box.style.opacity=1-k;box.style.transform=still?'':`translateY(${k*50}px)`};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(fade)},{passive:true});addEventListener('resize',fade);fade();
+if(!still&&scrollY<innerHeight*.5){
+box.classList.add('move');p.classList.add('wait');
+// 名前：1文字ずつ
+const name=h.textContent;h.setAttribute('aria-label',name);let i=0;
+h.innerHTML=name.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap">${[...w].map(c=>`<i style="--i:${i++}">${c}</i>`).join('')}</span>`).join(' ');
+// キャッチコピー：行ごとに、左から書いていく
+let quit=false,start=0;
+const copy=p.textContent;
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{if(!quit)start=setTimeout(()=>{
+const t=p.firstChild,g=document.createRange(),lines=[];let y=-99;
+for(let n=0;n<copy.length;n++){g.setStart(t,n);g.setEnd(t,n+1);const b=g.getBoundingClientRect();if(b.width&&b.top>y+8){lines.push('');y=b.top}lines[lines.length-1]+=copy[n]}
+const per=Math.min(85,4200/copy.length);let d=0;p.replaceChildren();
+const sr=document.createElement('span');sr.className='sr';sr.textContent=copy;p.append(sr);
+for(const l of lines){const e=document.createElement('span'),q=document.createElement('span');e.className='ln';e.setAttribute('aria-hidden','true');q.textContent=l;const ms=l.length*per;e.style.cssText=`--t:${ms}ms;--d:${d}ms`;d+=ms+160;e.append(q);p.append(e)}
+p.classList.remove('wait');
+const done=()=>{if(!quit)p.textContent=copy;removeEventListener('resize',done)};addEventListener('resize',done);setTimeout(done,d+300);
+},1300)});
+}
+}</script>
+<main>
+<section id="install"><h2>Download and install</h2>
+<p class="lead">A free shader pack for Minecraft Java Edition. The latest version, v0.4.0, works on Minecraft 26.4. Available on CurseForge. The Modrinth page is waiting for review.</p>
+<div class="go"><a class="btn dl" href="/TomoshibiShaders_v0.4.0.zip" download>Download the zip</a><a class="btn" href="https://www.curseforge.com/minecraft/shaders/tomoshibi">CurseForge page</a></div>
+<p class="ver">v0.4.0, about 11 MB</p>
+<ol class="how">
+<li><h3>Put the zip in the folder</h3><p>Place it in <code>.minecraft/shaderpacks/</code> without unpacking it.</p></li>
+<li><h3>Select it in the game</h3><p>Open Video Settings, then Shader Packs, and choose Tomoshibi Shaders.</p></li>
+<li><h3>Lower the quality if it runs slowly</h3><p>Choose Low or Potato in the shader settings. Colored lighting needs shadows on.</p></li>
+</ol>
+<dl class="need"><div><dt>You need</dt><dd>Iris and Sodium</dd></div><div><dt>Tested on</dt><dd>Minecraft 26.4, Iris 1.12.4</dd></div><div><dt>Not supported</dt><dd>OptiFine</dd></div></dl>
+</section>
+
+<section id="light"><h2>Every lamp glows in its own color</h2>
+<p class="lead">The light colors the air as well as the blocks around it. A lamp in your hand shines in the same color as when you place it.</p>
+<div class="two">
+<figure><figcaption>Torch</figcaption><img src="/img/lamp-torch.jpg" alt="A white room lit by: torch" width="1600" height="900"></figure>
+<figure><figcaption>Soul torch</figcaption><img src="/img/lamp-soul_torch.jpg" alt="A white room lit by: soul torch" width="1600" height="900"></figure>
+<figure><figcaption>Copper torch</figcaption><img src="/img/lamp-copper_torch.jpg" alt="A white room lit by: copper torch" width="1600" height="900"></figure>
+<figure><figcaption>Redstone torch</figcaption><img src="/img/lamp-redstone_torch.jpg" alt="A white room lit by: redstone torch" width="1600" height="900"></figure>
+<figure><figcaption>Sea lantern</figcaption><img src="/img/lamp-sea_lantern.jpg" alt="A white room lit by: sea lantern" width="1600" height="900"></figure>
+<figure><figcaption>Ochre froglight</figcaption><img src="/img/lamp-ochre_froglight.jpg" alt="A white room lit by: ochre froglight" width="1600" height="900"></figure>
+<figure><figcaption>Verdant froglight</figcaption><img src="/img/lamp-verdant_froglight.jpg" alt="A white room lit by: verdant froglight" width="1600" height="900"></figure>
+<figure><figcaption>Pearlescent froglight</figcaption><img src="/img/lamp-pearlescent_froglight.jpg" alt="A white room lit by: pearlescent froglight" width="1600" height="900"></figure>
+<figure><figcaption>Crying obsidian</figcaption><img src="/img/lamp-crying_obsidian.jpg" alt="A white room lit by: crying obsidian" width="1600" height="900"></figure>
+<figure><figcaption>Glowstone</figcaption><img src="/img/lamp-glowstone.jpg" alt="A white room lit by: glowstone" width="1600" height="900"></figure>
+</div>
+<figure class="big"><img src="/img/ice-cave-wide.jpg" alt="An ice cave in blue haze, with icicles glowing white and pale light coming from the back" width="2000" height="1125"><figcaption>Ice cave</figcaption><p>Surrounded by ice, the air turns to blue haze and rays of light come through.</p></figure>
+</section>
+
+<section><h2>A different sky every day</h2>
+<p class="lead">Clouds change shape from day to day: small clouds on fair days, mackerel skies high up, thunderclouds lit from inside.</p>
+<img class="pic" src="/img/sunset.jpg" alt="A sunset with golden clouds over a forest and a river" width="1600" height="900">
+<ul class="pts">
+<li><h3>Sunset</h3><p>Muted gold, then pink to blue-gray after the sun goes down.</p></li>
+<li><h3>Stars and the Milky Way</h3><p>Small twinkling stars, with the Milky Way across the sky.</p></li>
+<li><h3>Moon</h3><p>Its surface is made from NASA images of the moon.</p></li>
+<li><h3>Aurora</h3><p>Faint green light in the night sky.</p></li>
+</ul>
+</section>
+
+<section><h2>Waves in the wind, light under the water</h2>
+<p class="lead">Dive in and you find blue haze, swaying rays of light and a net of light on the sea floor.</p>
+<img class="pic" src="/img/underwater.jpg" alt="Rays of light falling from the surface onto a sea floor with kelp" width="1600" height="900">
+<ul class="pts">
+<li><h3>Colors that change by place</h3><p>Swamps, warm seas, cold seas and caves each have their own underwater color.</p></li>
+<li><h3>Rainy days</h3><p>Rings spread on the water and lamplight stretches across the wet ground.</p></li>
+<li><h3>Reflections</h3><p>Walls and trees outside the screen are reflected too, with their real textures.</p></li>
+<li><h3>Ice, metal and gems</h3><p>Each material reflects in its own way, and you can set the strength of each one.</p></li>
+</ul>
+</section>
+
+<section id="scenes"><h2 lang="en">Screenshots</h2>
+<div class="shots" id="shots" tabindex="0" role="region" aria-label="Screenshots. Slide sideways to see more">
+<figure><img draggable="false" src="/img/nether-portal.jpg" alt="Nether portal at dusk" width="1600" height="900"><figcaption>Nether portal at dusk</figcaption></figure>
+<figure><img draggable="false" src="/img/city.jpg" alt="An ancient city with blue-green light in the air and a row of orange candlelight at the back" width="1600" height="900"><figcaption>Ancient city</figcaption></figure>
+<figure><img draggable="false" src="/img/end.jpg" alt="The End" width="1600" height="900"><figcaption>The End</figcaption></figure>
+<figure><img draggable="false" src="/img/coral.jpg" alt="Coral reef at night" width="1600" height="900"><figcaption>Coral reef at night</figcaption></figure>
+<figure><img draggable="false" src="/img/end-portal.jpg" alt="End portal" width="1600" height="900"><figcaption>End portal</figcaption></figure>
+<figure><img draggable="false" src="/img/warped.jpg" alt="Warped forest" width="1600" height="900"><figcaption>Warped forest</figcaption></figure>
+<figure><img draggable="false" src="/img/sunset-sea.jpg" alt="Evening sea" width="1600" height="900"><figcaption>Evening sea</figcaption></figure>
+<figure><img draggable="false" src="/img/sea.jpg" alt="Sea and clouds by day" width="1600" height="900"><figcaption>Sea and clouds by day</figcaption></figure>
+<figure><img draggable="false" src="/img/nether-wastes.jpg" alt="The dark red nether wastes, with lava falling from the ceiling" width="1600" height="900"><figcaption>Nether wastes</figcaption></figure>
+<figure><img draggable="false" src="/img/crimson.jpg" alt="A crimson forest lit by lava and glowstone" width="1600" height="900"><figcaption>Crimson forest</figcaption></figure>
+<figure><img draggable="false" src="/img/soul-valley.jpg" alt="A dark soul sand valley with blue flames" width="1600" height="900"><figcaption>Soul sand valley</figcaption></figure>
+<figure><img draggable="false" src="/img/basalt.jpg" alt="Basalt deltas with a wide sea of lava" width="1600" height="900"><figcaption>Basalt deltas</figcaption></figure>
+<figure><img draggable="false" src="/img/mangrove.jpg" alt="A mangrove swamp with trees reflected in the water" width="1600" height="900"><figcaption>Mangrove swamp</figcaption></figure>
+<figure><img draggable="false" src="/img/golden-sea.jpg" alt="A sea reflecting a golden sunset" width="1600" height="900"><figcaption>Sea at sunset</figcaption></figure>
+</div></section>
+
+<section id="quality"><h2>Four quality levels to suit your PC</h2>
+<p class="lead">Potato is the lightest and High looks the best. If you are not sure, start with Medium.</p>
+<div class="sets">
+<div><h3>Potato</h3><p>The lightest setting: no shadows, colored lighting or reflections. Flat clouds.</p></div>
+<div><h3>Low</h3><p>Shadows and colored lighting, which reaches 3 chunks around you. Flat clouds.</p></div>
+<div class="d"><h3>Medium</h3><small>Default</small><p>Volumetric clouds, light rays, colored air and reflections. Colored lighting reaches 6 chunks.</p></div>
+<div><h3>High</h3><p>Smoother shadows that reach farther, and finer clouds. Colored lighting reaches 12 chunks.</p></div>
+</div></section>
+
+<section><h2>Coming in the next version</h2>
+<p class="lead">These already work in the development version. They are not in v0.4.0.</p>
+<ul class="pts">
+<li><h3>Night nebula</h3><p>Blue gas with golden edges. Its shape changes every night.</p></li>
+<li><h3>Shooting stars</h3><p>They also pass right overhead, and sometimes cross from horizon to horizon.</p></li>
+<li><h3>Tools and items</h3><p>Things in your hand and in item frames get gloss and reflections.</p></li>
+<li><h3>Creaking heart</h3><p>A light that beats slowly, like a pulse.</p></li>
+</ul>
+</section>
+
+<section><h2>News of new versions on Discord</h2>
+<p class="lead">Questions and bug reports are welcome there too.</p>
+<a class="btn" href="https://discord.gg/s8kKW5tFqK"><svg class="dc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Join the Discord</a>
+</section>
+</main>
+<footer><div class="in">
+<p class="ask">You are free to use it in videos, streams and screenshots. If you use it in a video or stream, please put the URL of this site in the description.<br><a href="https://tomoshibi-shaders.com/">https://tomoshibi-shaders.com</a></p>
+<p>Moon image: made from the CGI Moon Kit by NASA's Scientific Visualization Studio. NASA does not endorse this pack. The clouds were made with Photon Shaders by SixthSurge as a reference, and the off-screen reflections follow an idea from Complementary. No code was copied from either.</p>
+<p>Not an official Minecraft product. Not associated with Mojang or Microsoft. Made by abyss</p>
+</div></footer>
+<script>{
+// 景色：スマホは指で横へ（ブラウザの動きのまま）。パソコンは左ボタンで引っぱるか、写真の右側・左側を押す
+const g=document.getElementById('shots'),own=[...g.children],N=own.length;
+// 最後の次に最初が続くように、同じ並びを前と後ろにも置く。止まったら真ん中の並びの同じ写真へ、見えないように戻す
+const twin=()=>own.map(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');return c});
+g.prepend(...twin());g.append(...twin());const pics=[...g.children];
+const jump=d=>g.scrollTo({left:g.scrollLeft+d*(pics[N].offsetLeft-pics[0].offsetLeft),behavior:'instant'});
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const at=i=>pics[i].offsetLeft-(g.clientWidth-pics[i].offsetWidth)/2;
+const near=()=>pics.reduce((a,_,i)=>Math.abs(at(i)-g.scrollLeft)<Math.abs(at(a)-g.scrollLeft)?i:a,0);
+let hold=null,to=0,moving=false,timer=0;
+const done=()=>{clearTimeout(timer);moving=false;if(!hold)g.classList.remove('free')};
+const slide=i=>{moving=true;g.classList.add('free');while(i<N){i+=N;jump(1)}while(i>=2*N){i-=N;jump(-1)}to=i;
+  g.scrollTo({left:at(to),behavior:calm.matches?'auto':'smooth'});clearTimeout(timer);timer=setTimeout(done,1200)};
+g.addEventListener('scrollend',()=>{if(moving&&Math.abs(g.scrollLeft-at(to))<2)done()});
+let idle=0,finger=false;
+const wrap=()=>{clearTimeout(idle);if(hold||moving||finger)return;const i=near();if(i<N)jump(1);else if(i>=2*N)jump(-1)};
+const later=()=>{clearTimeout(idle);idle=setTimeout(wrap,160)};
+g.addEventListener('scroll',later,{passive:true});g.addEventListener('scrollend',wrap);
+g.addEventListener('touchstart',()=>{finger=true},{passive:true});
+for(const n of ['touchend','touchcancel'])g.addEventListener(n,e=>{finger=e.touches.length>0;later()},{passive:true});
+g.scrollTo({left:at(N),behavior:'instant'});
+g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;
+  hold={x:e.clientX,left:g.scrollLeft,from:moving?to:near(),far:0};
+  g.setPointerCapture(e.pointerId);g.classList.add('free','hold')});
+g.addEventListener('pointermove',e=>{if(!hold)return;const d=e.clientX-hold.x;
+  hold.far=Math.max(hold.far,Math.abs(d));if(hold.far>5)g.scrollTo({left:hold.left-d,behavior:'instant'})});
+const drop=e=>{if(!hold)return;const h=hold,d=e.clientX-h.x;hold=null;g.classList.remove('hold');
+  if(e.type==='pointercancel')return slide(near());
+  if(h.far<=5){const b=g.getBoundingClientRect();return slide(h.from+(e.clientX>b.left+b.width/2?1:-1))}
+  const n=near();slide(n!==h.from?n:Math.abs(d)>40?h.from-Math.sign(d):h.from)};
+g.addEventListener('pointerup',drop);g.addEventListener('pointercancel',drop);
+g.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();slide((moving?to:near())+d)}});
+}</script>
+<script>{
+// 下の文字と写真も、画面の上へ近づくほど薄く、戻ると濃く（文字は真ん中、写真は下のはしの位置で決める）
+const t=[...document.querySelectorAll('section h2,.lead,section .btn,.ver,.how li,.need div,figcaption,.big p,.pts li,.sets h3,.sets small,.sets p,footer p,section img')];
+let tick=0;const fade=()=>{tick=0;const H=innerHeight,k=t.map(e=>{const b=e.getBoundingClientRect();return Math.min(1,Math.max(0,e.tagName==='IMG'?(b.bottom-H*.05)/(H*.45):((b.top+b.bottom)/2-H*.03)/(H*.21)))});t.forEach((e,i)=>{e.style.opacity=k[i]})};
+const ask=()=>{tick||=requestAnimationFrame(fade)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);fade();
+}</script>
+</body></html>
