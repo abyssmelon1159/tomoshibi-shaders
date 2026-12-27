@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--a:#13233a;--b:#0c1626;--ink:#edf1f6;--soft:#b4c1d2;--flame:#ff9d4d;--line:#2b3d57;--serif:"Shippori Mincho","Yu Mincho",serif}
+:root{color-scheme:dark;--a:#13233a;--b:#0c1626;--m:#101d30;--ink:#edf1f6;--soft:#b4c1d2;--flame:#ff9d4d;--line:#2b3d57;--serif:"Shippori Mincho","Yu Mincho",serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--a);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;text-align:center}
@@ -27,7 +27,7 @@ nav b{font-size:20px;margin-right:auto}
 nav a{padding:10px;text-decoration:none;font-size:15px}
 nav a:hover{color:var(--flame)}
 nav,.hero{text-shadow:0 1px 10px #070d18}
-.hero{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:20px;padding:96px 20px 72px;background:linear-gradient(#0006,#0000 30%,#0002 70%,var(--b)),url(img/night.jpg) 50% 50%/cover #101726}
+.hero{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:20px;padding:96px 20px 72px;background:linear-gradient(#0006,#0000 30%,#0c162600 45%,#0c162640 62%,#0c1626a6 80%,#0c1626eb 93%,var(--b)),url(img/night.jpg) 50% 50%/cover #101726}
 h1{font-size:clamp(46px,7vw,84px);line-height:1.15}
 .hero p{max-width:28em;font:500 clamp(17px,1.7vw,21px)/1.8 var(--serif)}
 .btn{display:inline-block;padding:11px 32px;border:2px solid var(--flame);border-radius:99px;background:#0c1626cc;text-decoration:none;font-weight:700;text-shadow:none;transition:background .2s,color .2s}
@@ -35,9 +35,12 @@ h1{font-size:clamp(46px,7vw,84px);line-height:1.15}
 .go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .ver{margin-top:10px;font-size:14px;color:var(--soft)}
 .btn:not(.dl):hover{background:var(--flame);color:#0c1626}
-section{padding:80px max(4vw,16px)}
-section:nth-of-type(odd){background:var(--b)}
-section>*{max-width:960px;margin-inline:auto}
+section{--c:var(--a);--glow:#6f7dff38;position:relative;padding:112px max(4vw,16px);background:linear-gradient(var(--m),var(--c) 260px,var(--c) calc(100% - 260px),var(--m))}
+section:nth-of-type(odd){--c:var(--b);--glow:#35c2a62e}
+section:first-of-type{background:linear-gradient(var(--b),var(--b) calc(100% - 260px),var(--m))}
+section+section::before{content:"";position:absolute;inset:-280px 0 auto;height:560px;background:radial-gradient(70% 50% at 18% 50%,var(--glow),#0000);pointer-events:none}
+section:nth-of-type(odd)::before{background:radial-gradient(70% 50% at 82% 50%,var(--glow),#0000)}
+section>*{position:relative;z-index:1;max-width:960px;margin-inline:auto}
 .lead{max-width:44em;margin-top:16px;color:var(--soft)}
 section>.btn{margin-top:24px}
 .pic{margin-top:40px}
@@ -64,21 +67,56 @@ code{font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
 .sets .d{border-color:var(--flame)}
 .sets h3{font:26px/1.4 Marcellus,var(--serif)}
 .sets small{color:var(--flame);font-weight:700}
-footer{padding:48px max(4vw,16px);font-size:13px;color:var(--soft);background:#070d18}
+footer{padding:150px max(4vw,16px) 48px;font-size:13px;color:var(--soft);background:linear-gradient(var(--m),#070d18 220px)}
 footer .in{max-width:760px;margin:auto;display:grid;gap:12px}
 footer .ask{font-size:16px;line-height:1.9;color:#fff;margin-bottom:12px}
 footer .ask a{color:#ff9d4d}
 @media(max-width:820px){.sets{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
-@media(max-width:560px){section{padding-block:64px}nav{justify-content:center;gap:0}nav b{display:none}.two figcaption{font-size:15px}.pts{grid-template-columns:1fr}.shots{gap:10px}}
+@media(max-width:560px){section{padding-block:88px}nav{justify-content:center;gap:0}nav b{display:none}.two figcaption{font-size:15px}.pts{grid-template-columns:1fr}.shots{gap:10px}}
 @media(max-width:400px){.sets{grid-template-columns:1fr}}
+.in-view{display:grid;justify-items:center;gap:20px}
+.move h1 i{display:inline-block;font-style:normal;animation:name 1.8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*75ms + .2s)}
+.move .wait{visibility:hidden}
+.move .go{animation:up 1.2s 1s ease-out backwards}
+.ln{display:block;position:relative;width:max-content;margin-inline:auto;white-space:nowrap}
+.ln span{display:block;-webkit-mask:linear-gradient(90deg,#000 47%,#0000 53%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 47%,#0000 53%) 100% 0/220% 100% no-repeat;animation:write var(--t) var(--d) linear forwards}
+.ln::after{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff1dc;box-shadow:0 0 10px 3px var(--flame),0 0 28px 8px #ff9d4d80;opacity:0;animation:pen var(--t) var(--d) linear}
+@keyframes name{from{opacity:0;filter:blur(14px);transform:translateY(.12em)}}
+@keyframes up{from{opacity:0}}
+@keyframes write{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes pen{0%{left:0;opacity:0}6%,92%{opacity:1}50%{transform:translateY(4px)}100%{left:100%;opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <nav aria-label="メニュー"><b>Tomoshibi</b><a href="#light">灯り</a><a href="#scenes">景色</a><a href="#quality">画質</a><a href="#install">入れ方</a><a href="https://discord.gg/s8kKW5tFqK">Discord</a></nav>
-<header class="hero">
+<header class="hero"><div class="in-view">
 <h1>Tomoshibi Shaders</h1>
 <p>マイクラのブロックらしさはそのままに、光を変えるシェーダー。名前は日本語の「灯火」からつけました。</p>
 <div class="go"><a class="btn dl" href="TomoshibiShaders_v0.4.0.zip" download>ダウンロード</a><a class="btn" href="https://discord.gg/s8kKW5tFqK">Discordに参加する</a></div>
-</header>
+</div></header>
+<script>{
+const box=document.querySelector('.in-view'),h=box.querySelector('h1'),p=box.querySelector('p'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// スクロールで薄く、戻ると濃く
+let tick=0;const fade=()=>{tick=0;const k=Math.min(1,Math.max(0,scrollY/(innerHeight*.6)));box.style.opacity=1-k;box.style.transform=still?'':`translateY(${k*50}px)`};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(fade)},{passive:true});addEventListener('resize',fade);fade();
+if(!still&&scrollY<innerHeight*.5){
+box.classList.add('move');p.classList.add('wait');
+// 名前：1文字ずつ
+const name=h.textContent;h.setAttribute('aria-label',name);let i=0;
+h.innerHTML=name.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap">${[...w].map(c=>`<i style="--i:${i++}">${c}</i>`).join('')}</span>`).join(' ');
+// キャッチコピー：行ごとに、左から書いていく
+const copy=p.textContent;
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{
+const t=p.firstChild,g=document.createRange(),lines=[];let y=-99;
+for(let n=0;n<copy.length;n++){g.setStart(t,n);g.setEnd(t,n+1);const b=g.getBoundingClientRect();if(b.width&&b.top>y+8){lines.push('');y=b.top}lines[lines.length-1]+=copy[n]}
+const per=Math.min(85,4200/copy.length);let d=0;p.replaceChildren();
+const sr=document.createElement('span');sr.className='sr';sr.textContent=copy;p.append(sr);
+for(const l of lines){const e=document.createElement('span'),q=document.createElement('span');e.className='ln';e.setAttribute('aria-hidden','true');q.textContent=l;const ms=l.length*per;e.style.cssText=`--t:${ms}ms;--d:${d}ms`;d+=ms+160;e.append(q);p.append(e)}
+p.classList.remove('wait');
+const done=()=>{p.textContent=copy;removeEventListener('resize',done)};addEventListener('resize',done);setTimeout(done,d+300);
+},1300));
+}
+}</script>
 <main>
 <section id="install"><h2>ダウンロードと入れ方</h2>
 <p class="lead">無料です。CurseForgeとModrinthは審査を待っています。</p>
