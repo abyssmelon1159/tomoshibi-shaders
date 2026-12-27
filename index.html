@@ -43,7 +43,7 @@ section+section::before{content:"";position:absolute;inset:-280px 0 auto;height:
 section:nth-of-type(odd)::before{background:radial-gradient(70% 50% at 82% 50%,var(--glow),#0000)}
 section>*{position:relative;z-index:1;max-width:960px;margin-inline:auto}
 .lead{max-width:44em;margin-top:16px;color:var(--soft)}
-section>.btn{margin-top:24px}
+section>.btn,section>.go{margin-top:24px}
 section[id]{scroll-margin-top:100px}
 .pic{margin-top:40px}
 .need{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin-top:48px}
@@ -119,8 +119,8 @@ const done=()=>{p.textContent=copy;removeEventListener('resize',done)};addEventL
 }</script>
 <main>
 <section id="install"><h2>ダウンロードと入れ方</h2>
-<p class="lead">無料です。CurseForgeとModrinthは審査を待っています。</p>
-<a class="btn dl" href="TomoshibiShaders_v0.4.0.zip" download>zipをダウンロード</a>
+<p class="lead">無料です。CurseForgeで公開しました。Modrinthは審査を待っています。</p>
+<div class="go"><a class="btn dl" href="TomoshibiShaders_v0.4.0.zip" download>zipをダウンロード</a><a class="btn" href="https://www.curseforge.com/minecraft/shaders/tomoshibi">CurseForgeのページ</a></div>
 <p class="ver">v0.4.0、約11MB</p>
 <ol class="how">
 <li><h3>zipをフォルダに入れる</h3><p><code>.minecraft/shaderpacks/</code> に、解凍せずそのまま入れます。</p></li>
@@ -252,7 +252,7 @@ g.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d
 }</script>
 <script>{
 // 下の文字と写真も、画面の上へ近づくほど薄く、戻ると濃く（文字は真ん中、写真は下のはしの位置で決める）
-const t=[...document.querySelectorAll('section h2,.lead,section>.btn,.ver,.how li,.need div,figcaption,.big p,.pts li,.sets h3,.sets small,.sets p,footer p,section img')];
+const t=[...document.querySelectorAll('section h2,.lead,section .btn,.ver,.how li,.need div,figcaption,.big p,.pts li,.sets h3,.sets small,.sets p,footer p,section img')];
 let tick=0;const fade=()=>{tick=0;const H=innerHeight,k=t.map(e=>{const b=e.getBoundingClientRect();return Math.min(1,Math.max(0,e.tagName==='IMG'?(b.bottom-H*.05)/(H*.45):((b.top+b.bottom)/2-H*.03)/(H*.21)))});t.forEach((e,i)=>{e.style.opacity=k[i]})};
 const ask=()=>{tick||=requestAnimationFrame(fade)};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);fade();
