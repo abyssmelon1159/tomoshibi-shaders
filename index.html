@@ -216,23 +216,27 @@ const done=()=>{p.textContent=copy;removeEventListener('resize',done)};addEventL
 <p>Minecraftの公式の製品ではなく、MojangやMicrosoftとは関係ありません。制作：abyss</p>
 </div></footer>
 <script>{
-// 下の文字も、画面の上へ近づくほど薄く、戻ると濃く
-const t=[...document.querySelectorAll('section h2,.lead,section>.btn,.ver,.how li,.need div,figcaption,.big p,.pts li,.sets h3,.sets small,.sets p,footer p')];
-let tick=0;const fade=()=>{tick=0;const H=innerHeight,k=t.map(e=>{const b=e.getBoundingClientRect();return Math.min(1,Math.max(0,((b.top+b.bottom)/2-H*.03)/(H*.21)))});t.forEach((e,i)=>{e.style.opacity=k[i]})};
-const ask=()=>{tick||=requestAnimationFrame(fade)};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);fade();
-}</script>
-<script>{
 // 景色：スマホは指で横へ（ブラウザの動きのまま）。パソコンは左ボタンで引っぱるか、写真の右側・左側を押す
-const g=document.getElementById('shots'),pics=[...g.children];
+const g=document.getElementById('shots'),own=[...g.children],N=own.length;
+// 最後の次に最初が続くように、同じ並びを前と後ろにも置く。止まったら真ん中の並びの同じ写真へ、見えないように戻す
+const twin=()=>own.map(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');return c});
+g.prepend(...twin());g.append(...twin());const pics=[...g.children];
+const jump=d=>g.scrollTo({left:g.scrollLeft+d*(pics[N].offsetLeft-pics[0].offsetLeft),behavior:'instant'});
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const at=i=>pics[i].offsetLeft-(g.clientWidth-pics[i].offsetWidth)/2;
 const near=()=>pics.reduce((a,_,i)=>Math.abs(at(i)-g.scrollLeft)<Math.abs(at(a)-g.scrollLeft)?i:a,0);
 let hold=null,to=0,moving=false,timer=0;
 const done=()=>{clearTimeout(timer);moving=false;if(!hold)g.classList.remove('free')};
-const slide=i=>{to=Math.max(0,Math.min(pics.length-1,i));moving=true;g.classList.add('free');
+const slide=i=>{moving=true;g.classList.add('free');while(i<N){i+=N;jump(1)}while(i>=2*N){i-=N;jump(-1)}to=i;
   g.scrollTo({left:at(to),behavior:calm.matches?'auto':'smooth'});clearTimeout(timer);timer=setTimeout(done,1200)};
 g.addEventListener('scrollend',()=>{if(moving&&Math.abs(g.scrollLeft-at(to))<2)done()});
+let idle=0,finger=false;
+const wrap=()=>{clearTimeout(idle);if(hold||moving||finger)return;const i=near();if(i<N)jump(1);else if(i>=2*N)jump(-1)};
+const later=()=>{clearTimeout(idle);idle=setTimeout(wrap,160)};
+g.addEventListener('scroll',later,{passive:true});g.addEventListener('scrollend',wrap);
+g.addEventListener('touchstart',()=>{finger=true},{passive:true});
+for(const n of ['touchend','touchcancel'])g.addEventListener(n,e=>{finger=e.touches.length>0;later()},{passive:true});
+g.scrollTo({left:at(N),behavior:'instant'});
 g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;
   hold={x:e.clientX,left:g.scrollLeft,from:moving?to:near(),far:0};
   g.setPointerCapture(e.pointerId);g.classList.add('free','hold')});
@@ -244,5 +248,12 @@ const drop=e=>{if(!hold)return;const h=hold,d=e.clientX-h.x;hold=null;g.classLis
   const n=near();slide(n!==h.from?n:Math.abs(d)>40?h.from-Math.sign(d):h.from)};
 g.addEventListener('pointerup',drop);g.addEventListener('pointercancel',drop);
 g.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();slide((moving?to:near())+d)}});
+}</script>
+<script>{
+// 下の文字と写真も、画面の上へ近づくほど薄く、戻ると濃く（文字は真ん中、写真は下のはしの位置で決める）
+const t=[...document.querySelectorAll('section h2,.lead,section>.btn,.ver,.how li,.need div,figcaption,.big p,.pts li,.sets h3,.sets small,.sets p,footer p,section img')];
+let tick=0;const fade=()=>{tick=0;const H=innerHeight,k=t.map(e=>{const b=e.getBoundingClientRect();return Math.min(1,Math.max(0,e.tagName==='IMG'?(b.bottom-H*.05)/(H*.45):((b.top+b.bottom)/2-H*.03)/(H*.21)))});t.forEach((e,i)=>{e.style.opacity=k[i]})};
+const ask=()=>{tick||=requestAnimationFrame(fade)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);fade();
 }</script>
 </body></html>
